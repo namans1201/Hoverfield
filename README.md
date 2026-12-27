@@ -1,71 +1,59 @@
-# antigravity - branch `lovable-ripple-polychromatic-particles`
+# Hoverfield 3: Confetti
 
-A complete rewrite of the antigravity effect as a modern React application. This
-is the largest divergence in the repository: the other four branches are vanilla
-HTML, CSS and JavaScript, and this one is a full Vite build.
+A React version with its own effect. 500 pieces of confetti in eight colours sit
+behind a landing page, scatter when the cursor comes near, and spring back.
 
-For the full map of all five branches, see the README on the default branch,
-`unoptimized-hover-based-polychromatic-particles`.
+![Colourful confetti scattered behind a landing page headline, cleared around the cursor](docs/screenshot.png)
 
-## What this branch changes
-
-- 16 commits ahead, 2 commits behind the default branch
-- 40 files changed, 5677 insertions, 7460 deletions
-- 30 tracked files, against 12 on the default branch
-
-The entire vanilla implementation is replaced. `style.css` and the multi-entry
-HTML pages are deleted, and the effect is reimplemented as a React component.
-
-## Stack
-
-- Vite
-- React with TypeScript
-- Tailwind CSS
-- shadcn/ui primitives, plus Sonner for toasts
-- Scaffolded from a Lovable template
-
-## Where the effect lives
-
-```
-src/
-  components/
-    ConfettiParticles.tsx     the particle effect itself
-    Navbar.tsx
-    ui/                       sonner, toast, toaster, tooltip
-  pages/
-    Index.tsx                 hosts the effect
-    NotFound.tsx
-  hooks/use-toast.ts
-  index.css                   Tailwind layers and theme
-  main.tsx
-tailwind.config.ts
-vite.config.ts
-```
-
-## Development history on this branch
-
-The 16 commits trace the effect being rebuilt from scratch rather than ported:
-"Investigated hover effect", "Build confetti hover effect", "Add confetti mouse
-effect", "Add confetti hover effect", "Replicated hover effect", "Replicated
-antigravity hover", then two density passes, "Increase particle density and
-radius", and finally "Clean up UI components and update configurations".
-
-## Run
-
-Unlike the other branches, this one does not work with a plain static file
-server.
+## Run it
 
 ```bash
+git clone -b 3-confetti-react https://github.com/namans1201/Hoverfield.git
+cd Hoverfield
 npm install
 npm run dev
 ```
 
-## Status
+Open http://localhost:8080.
 
-**This is not the latest branch.** Its tip is 2026-05-24 13:29, about two hours
-before `claude-optimized-version` at 15:14.
+## Change the feel
 
-It is 2 commits behind the default branch, so it does not contain everything
-there. Given that it shares almost no files with the other branches, merging it
-is not meaningful; treat it as a parallel React port rather than a step in a
-sequence.
+The whole effect is in `src/components/ConfettiParticles.tsx`. These values at the
+top control it:
+
+| Value | What it does |
+| --- | --- |
+| `COLORS` | The confetti colours |
+| `MOUSE_RADIUS` | How close the cursor has to be |
+| `PUSH_FORCE` | How hard pieces are thrown |
+| `RETURN_SPEED` | How quickly they drift home |
+| `FRICTION` | How soon they slow down |
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `src/components/ConfettiParticles.tsx` | The particle effect |
+| `src/components/Navbar.tsx` | The navigation bar |
+| `src/pages/Index.tsx` | The landing page |
+
+The page is a mock-up, so its links and download buttons don't go anywhere.
+Built with React, TypeScript, Vite and Tailwind CSS, starting from a Lovable
+template.
+
+## All five versions
+
+Each version lives on its own branch, numbered in the order it was developed.
+
+| Version | What it does | Built with |
+| --- | --- | --- |
+| [1-particle-field](https://github.com/namans1201/Hoverfield/tree/1-particle-field) | The first version: dashes drift across the whole screen | Plain JavaScript, Three.js |
+| [2-cursor-cloud](https://github.com/namans1201/Hoverfield/tree/2-cursor-cloud) | A blank page until you move, then a cloud follows the cursor | Plain JavaScript, Three.js |
+| **3-confetti-react** (this one) | Colourful confetti that scatters and springs back | React, TypeScript, Canvas |
+| [4-ripple-ring](https://github.com/namans1201/Hoverfield/tree/4-ripple-ring) | A single-colour ring that ripples around the cursor | Plain JavaScript, Canvas |
+| [5-particle-field-optimized](https://github.com/namans1201/Hoverfield/tree/5-particle-field-optimized) | Version 1 again, with cleaner code and no unused files | Plain JavaScript, Three.js |
+
+## Credit
+
+An unofficial experiment inspired by the cursor effect on Google's Antigravity
+launch site. Not affiliated with or endorsed by Google.
