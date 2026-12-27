@@ -1,51 +1,62 @@
-# antigravity - branch `claude-optimized-version`
+# Hoverfield 5: Particle field, optimized
 
-**This is the latest branch in the repository** (2026-05-24 15:14) and the
-cleanest implementation of the antigravity particle effect.
+The same effect as version 1 with the code tidied up: one page, one script and one
+stylesheet. This is the best version to read or build on.
 
-For the full map of all five branches, see the README on the default branch,
-`unoptimized-hover-based-polychromatic-particles`.
+![Small coloured dashes drifting across a pale page, pushed outward around the cursor](docs/screenshot.png)
 
-## What this branch is
-
-A cleanup pass that promotes the canonical implementation to the repository root
-and deletes everything unused. The project is reduced to 5 files:
-
-```
-index.html      markup and canvas host
-app.js          the whole particle simulation
-style.css       layout and visual styling
-README.md
-.gitignore
-```
-
-Compared with the 12-file default branch, the multi-entry structure
-(`sim.html`, `sim.js`, `home.html`, `main.js`, `chunk.js`,
-`antigravity.html`, `antigravity.css`, `antigravity_reference.css`) is gone.
-There is now one page and one script.
-
-## Changes relative to the default branch
-
-- 1 commit ahead, 0 commits behind
-- 12 files changed, 166 insertions, 6835 deletions
-- Commit: "Clean up: promote canonical version to root, drop dead bloat"
-
-Being 0 behind means this branch contains everything on the default branch, so
-merging it in would be a fast-forward with no conflicts.
-
-## Run
+## Run it
 
 ```bash
+git clone -b 5-particle-field-optimized https://github.com/namans1201/Hoverfield.git
+cd Hoverfield
 python3 -m http.server 5500
 ```
 
-Then open http://localhost:5500
+Open http://localhost:5500. You need an internet connection the first time,
+because Three.js and the fonts load from a CDN.
 
-Serving over HTTP is required. Opening `index.html` through `file://` will not
-load the sibling scripts.
+Type a word and press Enter to see it float full-screen above the particles. The
+button in the top corner switches between light and dark.
 
-## Why start here
+![The word screen in dark mode, showing "hoverfield" above bright coloured dashes](docs/word-screen.png)
 
-If you are reading this codebase for the first time, read this branch. The
-particle logic is identical in behaviour to the default branch but lives in one
-file with the dead code removed.
+## How it works
+
+1. About 700 particles start on a loose grid, each with its own home position.
+2. Every frame, gentle noise makes them drift around that position.
+3. A ring around the cursor pushes nearby particles outward and makes them grow.
+4. The push fades by a fifth every frame, so they settle back once you move away.
+
+`app.js` works out the positions, and Three.js draws them.
+
+## What changed from version 1
+
+- Unused pages, scripts and stylesheets are gone
+- The particle code is shorter and commented step by step
+- The effect itself looks the same
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The page |
+| `app.js` | The particle effect |
+| `style.css` | Layout, type, and light and dark colours |
+
+## All five versions
+
+Each version lives on its own branch, numbered in the order it was developed.
+
+| Version | What it does | Built with |
+| --- | --- | --- |
+| [1-particle-field](https://github.com/namans1201/Hoverfield/tree/1-particle-field) | The first version: dashes drift across the whole screen | Plain JavaScript, Three.js |
+| [2-cursor-cloud](https://github.com/namans1201/Hoverfield/tree/2-cursor-cloud) | A blank page until you move, then a cloud follows the cursor | Plain JavaScript, Three.js |
+| [3-confetti-react](https://github.com/namans1201/Hoverfield/tree/3-confetti-react) | Colourful confetti that scatters and springs back | React, TypeScript, Canvas |
+| [4-ripple-ring](https://github.com/namans1201/Hoverfield/tree/4-ripple-ring) | A single-colour ring that ripples around the cursor | Plain JavaScript, Canvas |
+| **5-particle-field-optimized** (this one) | Version 1 again, with cleaner code and no unused files | Plain JavaScript, Three.js |
+
+## Credit
+
+An unofficial experiment inspired by the cursor effect on Google's Antigravity
+launch site. Not affiliated with or endorsed by Google.
