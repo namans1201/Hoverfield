@@ -1,52 +1,140 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Google Antigravity</title>
-  <meta name="description" content="Rework of antigravity.google using modern CSS." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght@8..144,25..150,400..500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Antigravity, an unofficial recreation</title>
+  <meta name="description" content="An unofficial design study of the 2025 Antigravity launch page, with a hand-written particle ring that ripples around the pointer. Not affiliated with Google.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Set the theme before first paint so a saved choice never flashes.
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <!-- Google Sans Flex, SIL Open Font License. The page falls back to system fonts without it. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,400..500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="ripple.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#welcome">Google Antigravity</a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="#product">Product</a>
-      <a href="#developers">Use cases</a>
-      <a href="#beforeyougo">Before you go</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <svg width="0" height="0" hidden>
+    <symbol id="mark" viewBox="0 0 32 32">
+      <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M16 3.5v6M24.8 7.2l-3 3M28.5 16h-3.5M24.8 24.8l-1.6-1.6M16 28.5v-1.5M7.2 24.8l1.6-1.6M3.5 16h3.5M7.2 7.2l3 3"/>
+    </symbol>
+  </svg>
+
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Antigravity, unofficial recreation, back to top">
+      <svg class="mark" aria-hidden="true"><use href="#mark"/></svg>
+      <span>Antigravity</span>
+      <span class="tag">Unofficial</span>
+    </a>
+    <nav id="nav" class="nav" aria-label="Primary">
+      <a href="#effect">The effect</a>
+      <a href="#versions">Versions</a>
+      <a href="#run">Run it</a>
     </nav>
-    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">Theme</button>
+    <div class="bar-end">
+      <button id="theme" class="icon-btn" type="button" aria-label="Dark theme" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+      <a class="btn btn-solid btn-small" href="https://github.com/namans1201/Hoverfield/tree/4-ripple-ring">View source</a>
+      <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
+      </button>
+    </div>
   </header>
 
-  <main>
-    <section id="welcome" class="center">
-      <h1>Google Antigravity</h1>
-      <p class="hero-sub">Built for developers in the agent-first era.</p>
-      <div class="cta-row">
-        <button type="button">Download</button>
-        <button class="secondary" type="button">Explore product</button>
+  <main id="main">
+    <section class="hero" id="top">
+      <canvas id="hero-field" aria-hidden="true"></canvas>
+      <p class="lockup"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>Antigravity</p>
+      <h1>
+        <span class="for-mouse">Move the pointer</span><span class="for-touch">Touch the page</span>
+        <span class="soft">and it moves with you</span>
+      </h1>
+      <div class="actions">
+        <a class="btn btn-solid" href="https://github.com/namans1201/Hoverfield/tree/4-ripple-ring">View source</a>
+        <a class="btn btn-quiet" href="#effect">See how it works</a>
+      </div>
+      <p class="notice">Unofficial design study, not affiliated with Google</p>
+    </section>
+
+    <section class="intro wrap">
+      <p id="statement">In late 2025 a launch page did very little, and did it well: white space, tight type, and a field of specks that noticed where you were. This is that idea, rebuilt from an empty file.</p>
+    </section>
+
+    <section class="effect wrap" id="effect" aria-labelledby="effect-title">
+      <h2 id="effect-title" class="sr-only">How the effect works</h2>
+      <div class="stage">
+        <div class="panel">
+          <canvas id="stage-field" aria-hidden="true"></canvas>
+          <code id="stage-code">x = (column + jitter) * spacing</code>
+        </div>
+      </div>
+      <ol class="steps">
+        <li data-code="x = (column + jitter) * spacing" data-ring="0" data-dash="0" data-ripple="0">
+          <h3>Scatter</h3>
+          <p>Specks start on a staggered grid, then each is knocked off its spot. The result is even without looking arranged, and every speck floats a few pixels around its own home.</p>
+        </li>
+        <li data-code="near = exp(-(offset / width) ** 2)" data-ring="1" data-dash="0" data-ripple="0">
+          <h3>Gather</h3>
+          <p>A ring follows the pointer on a damped spring, so it arrives a moment late and never overshoots. The closer a speck is to the ring, the larger and stronger it gets.</p>
+        </li>
+        <li data-code="dash = direction * near * size" data-ring="1" data-dash="1" data-ripple="0">
+          <h3>Turn</h3>
+          <p>Specks inside the ring stretch into dashes that point away from the centre. Each one leans a few degrees off true, which keeps the ring from looking stamped.</p>
+        </li>
+        <li data-code="swell = sin(distance * wave - time * speed)" data-ring="1" data-dash="1" data-ripple="1">
+          <h3>Ripple</h3>
+          <p>A slow wave runs outwards through the ring, moving and resizing the dashes as it passes. Click or tap anywhere on the field to send a stronger one.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="versions" id="versions" aria-labelledby="versions-title">
+      <div class="wrap">
+        <div class="versions-head">
+          <h2 id="versions-title">One idea <span class="soft">built five ways</span></h2>
+          <p>Each version is a branch of the same repository, numbered in the order it was made.</p>
+        </div>
+        <ol class="version-list">
+          <li><a href="https://github.com/namans1201/Hoverfield/tree/1-particle-field"><span class="num">1</span><span class="name">Particle field</span><span class="what">Coloured dashes drift across the whole screen.</span><span class="tech">Three.js</span></a></li>
+          <li><a href="https://github.com/namans1201/Hoverfield/tree/2-cursor-cloud"><span class="num">2</span><span class="name">Cursor cloud</span><span class="what">An empty page until you move, then a cloud follows.</span><span class="tech">Three.js</span></a></li>
+          <li><a href="https://github.com/namans1201/Hoverfield/tree/3-confetti-react"><span class="num">3</span><span class="name">Confetti</span><span class="what">Bright pieces scatter from the cursor and spring back.</span><span class="tech">React, Canvas</span></a></li>
+          <li><a href="https://github.com/namans1201/Hoverfield/tree/4-ripple-ring" aria-current="true"><span class="num">4</span><span class="name">Ripple ring</span><span class="what">One colour, one ring. You are looking at it.</span><span class="tech">Canvas</span></a></li>
+          <li><a href="https://github.com/namans1201/Hoverfield/tree/5-particle-field-optimized"><span class="num">5</span><span class="name">Particle field, optimized</span><span class="what">The first version again, with the code tidied up.</span><span class="tech">Three.js</span></a></li>
+        </ol>
       </div>
     </section>
 
-    <section id="product" class="content-section">
-      <h2>Built for developers</h2>
-      <p>For the agent-first era. Keep momentum while preserving trust and control.</p>
-    </section>
-
-    <section id="developers" class="content-section dark">
-      <h2>Use cases</h2>
-      <p>Frontend, fullstack, and enterprise teams can iterate faster with fewer context switches.</p>
-    </section>
-
-    <section id="beforeyougo" class="content-section">
-      <h2>Before you go</h2>
-      <p>This demo reproduces the modern CSS ring-particles interaction with mouse-follow inertia.</p>
+    <section class="run" id="run" aria-labelledby="run-title">
+      <div class="panel run-panel">
+        <canvas id="run-field" aria-hidden="true"></canvas>
+        <h2 id="run-title">Take it apart <span class="soft">no build, no packages</span></h2>
+        <pre tabindex="0" aria-label="Commands to run the page locally"><code id="clone">git clone -b 4-ripple-ring https://github.com/namans1201/Hoverfield.git
+cd Hoverfield
+python3 -m http.server 5500</code></pre>
+        <div class="actions">
+          <button id="copy" class="btn btn-solid" type="button">Copy commands</button>
+          <a class="btn btn-quiet" href="https://github.com/namans1201/Hoverfield/blob/4-ripple-ring/ripple.js">Read ripple.js</a>
+        </div>
+        <p id="copied" class="sr-only" role="status"></p>
+      </div>
     </section>
   </main>
 
-  <script src="app.js"></script>
+  <footer class="foot wrap">
+    <div class="foot-row">
+      <p class="notice">Unofficial design study, not affiliated with Google. Code and copy written from scratch.</p>
+      <a href="https://github.com/namans1201/Hoverfield">Hoverfield on GitHub</a>
+    </div>
+    <p class="wordmark" aria-hidden="true">Antigravity</p>
+  </footer>
 </body>
 </html>

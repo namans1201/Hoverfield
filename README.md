@@ -1,49 +1,80 @@
-# antigravity - branch `ripple-optimized-monochromatic-particles`
+# Hoverfield 4: Ripple ring
 
-A single-colour ripple variant with a CSS paint worklet, and the most
-performance-oriented of the vanilla implementations.
+A single-colour ring of particles that follows your cursor and ripples as it
+moves, on a page that recalls the original 2025 Antigravity launch site.
 
-For the full map of all five branches, see the README on the default branch,
-`unoptimized-hover-based-polychromatic-particles`.
+![A ring of small navy dashes around the cursor on a white page, with the headline "Move the pointer and it moves with you"](docs/screenshot.png)
 
-## What this branch changes
+Move the mouse and the ring follows a moment behind. Click or tap to send a
+stronger ripple outward. Leave it alone and it opens up and drifts by itself.
 
-- 2 commits ahead, 1 commit behind the default branch
-- 5 files changed, 631 insertions, 891 deletions
-- Commits: "Extended Hovering", then "New fix"
-
-Two behavioural differences from the default branch:
-
-1. **Monochromatic particles.** The multi-colour path is removed, which accounts
-   for much of the net deletion count.
-2. **Ripple interaction** rather than a pure hover scatter, so pointer movement
-   propagates outward as a wave.
-
-It also adds a file the other vanilla branches do not have:
-
-```
-paint-worklet.js     CSS Paint API worklet used for rendering
-```
-
-Total file count is 12.
-
-## Lineage
-
-Built on top of `hover-based-polychromatic-particles`, so it inherits the
-extended pointer radius from that branch and then changes the colour strategy and
-the interaction model.
-
-**This is not the latest branch.** Its tip is 2026-03-18. The newest work is on
-`claude-optimized-version` (2026-05-24).
-
-## Run
+## Run it
 
 ```bash
+git clone -b 4-ripple-ring https://github.com/namans1201/Hoverfield.git
+cd Hoverfield
 python3 -m http.server 5500
 ```
 
-Then open http://localhost:5500
+Open http://localhost:5500. There is nothing to install.
 
-The CSS Paint API is required for the worklet. It is supported in Chromium-based
-browsers; in Firefox and Safari the worklet layer will not render, though the
-particle simulation still runs.
+## A closer look
+
+The page follows your light or dark setting, and the button in the top corner
+switches it.
+
+![The same page in dark mode, with pale dashes on near-black](docs/dark.png)
+
+Further down, a panel builds the effect in four steps as you scroll: scatter,
+gather, turn and ripple.
+
+![A dark panel showing the finished ring beside the "Ripple" step](docs/how-it-works.png)
+
+## Use the effect yourself
+
+Copy `ripple.js` and give it a canvas that has a size set in CSS:
+
+```html
+<canvas id="field"></canvas>
+<script src="ripple.js"></script>
+<script>
+  new RippleField(document.getElementById('field'), { ink: '#1c2c80' });
+</script>
+```
+
+| Option | What it changes |
+| --- | --- |
+| `ink` | The colour |
+| `spacing` | The gap between particles |
+| `radius` | The size of the ring |
+| `follow` | How quickly the ring catches the cursor |
+| `ripple` | How strong the ripple is, from 0 to 1 |
+
+It pauses when it is off screen, and shows a still frame to people who ask for
+reduced motion.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `ripple.js` | The particle effect, with no dependencies |
+| `index.html`, `style.css`, `app.js` | The page around it |
+| `sim.html`, `sim.js` | A separate experiment with about 65,000 particles |
+| `main.js`, `chunk.js`, `antigravity*`, `home.html` | Saved from the original site for study. This page doesn't use them, and they belong to Google |
+
+## All five versions
+
+Each version lives on its own branch, numbered in the order it was developed.
+
+| Version | What it does | Built with |
+| --- | --- | --- |
+| [1-particle-field](https://github.com/namans1201/Hoverfield/tree/1-particle-field) | The first version: dashes drift across the whole screen | Plain JavaScript, Three.js |
+| [2-cursor-cloud](https://github.com/namans1201/Hoverfield/tree/2-cursor-cloud) | A blank page until you move, then a cloud follows the cursor | Plain JavaScript, Three.js |
+| [3-confetti-react](https://github.com/namans1201/Hoverfield/tree/3-confetti-react) | Colourful confetti that scatters and springs back | React, TypeScript, Canvas |
+| **4-ripple-ring** (this one) | A single-colour ring that ripples around the cursor | Plain JavaScript, Canvas |
+| [5-particle-field-optimized](https://github.com/namans1201/Hoverfield/tree/5-particle-field-optimized) | Version 1 again, with cleaner code and no unused files | Plain JavaScript, Three.js |
+
+## Credit
+
+An unofficial experiment inspired by the cursor effect on Google's Antigravity
+launch site. Not affiliated with or endorsed by Google.
