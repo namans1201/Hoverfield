@@ -43,7 +43,7 @@
       <button id="theme" class="icon-btn" type="button" aria-label="Dark theme" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
       </button>
-      <a class="btn btn-solid btn-small" href="https://github.com/namans1201/Hoverfield/tree/4-ripple-ring">View source</a>
+      <a class="btn btn-solid btn-small" href="https://github.com/namans1201/Hoverfield/tree/6-ripple-ring-refined">View source</a>
       <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
       </button>
@@ -59,7 +59,7 @@
         <span class="soft">and it moves with you</span>
       </h1>
       <div class="actions">
-        <a class="btn btn-solid" href="https://github.com/namans1201/Hoverfield/tree/4-ripple-ring">View source</a>
+        <a class="btn btn-solid" href="https://github.com/namans1201/Hoverfield/tree/6-ripple-ring-refined">View source</a>
         <a class="btn btn-quiet" href="#effect">See how it works</a>
       </div>
       <p class="notice">Unofficial design study, not affiliated with Google</p>
@@ -100,15 +100,17 @@
     <section class="versions" id="versions" aria-labelledby="versions-title">
       <div class="wrap">
         <div class="versions-head">
-          <h2 id="versions-title">One idea <span class="soft">built five ways</span></h2>
+          <h2 id="versions-title">One idea <span class="soft">built seven ways</span></h2>
           <p>Each version is a branch of the same repository, numbered in the order it was made.</p>
         </div>
         <ol class="version-list">
           <li><a href="https://github.com/namans1201/Hoverfield/tree/1-particle-field"><span class="num">1</span><span class="name">Particle field</span><span class="what">Coloured dashes drift across the whole screen.</span><span class="tech">Three.js</span></a></li>
           <li><a href="https://github.com/namans1201/Hoverfield/tree/2-cursor-cloud"><span class="num">2</span><span class="name">Cursor cloud</span><span class="what">An empty page until you move, then a cloud follows.</span><span class="tech">Three.js</span></a></li>
           <li><a href="https://github.com/namans1201/Hoverfield/tree/3-confetti-react"><span class="num">3</span><span class="name">Confetti</span><span class="what">Bright pieces scatter from the cursor and spring back.</span><span class="tech">React, Canvas</span></a></li>
-          <li><a href="https://github.com/namans1201/Hoverfield/tree/4-ripple-ring" aria-current="true"><span class="num">4</span><span class="name">Ripple ring</span><span class="what">One colour, one ring. You are looking at it.</span><span class="tech">Canvas</span></a></li>
+          <li><a href="https://github.com/namans1201/Hoverfield/tree/4-ripple-ring"><span class="num">4</span><span class="name">Ripple ring, original</span><span class="what">The first single-colour ring, for Chrome and Edge.</span><span class="tech">CSS Paint</span></a></li>
           <li><a href="https://github.com/namans1201/Hoverfield/tree/5-particle-field-optimized"><span class="num">5</span><span class="name">Particle field, optimized</span><span class="what">The first version again, with the code tidied up.</span><span class="tech">Three.js</span></a></li>
+          <li><a href="https://github.com/namans1201/Hoverfield/tree/6-ripple-ring-refined" aria-current="true"><span class="num">6</span><span class="name">Ripple ring, refined</span><span class="what">The ring rebuilt from scratch. You are looking at it.</span><span class="tech">Canvas</span></a></li>
+          <li><a href="https://github.com/namans1201/Hoverfield/tree/7-ripple-ring-color"><span class="num">7</span><span class="name">Ripple ring in colour</span><span class="what">The refined ring again, in full colour.</span><span class="tech">WebGL</span></a></li>
         </ol>
       </div>
     </section>
@@ -117,12 +119,12 @@
       <div class="panel run-panel">
         <canvas id="run-field" aria-hidden="true"></canvas>
         <h2 id="run-title">Take it apart <span class="soft">no build, no packages</span></h2>
-        <pre tabindex="0" aria-label="Commands to run the page locally"><code id="clone">git clone -b 4-ripple-ring https://github.com/namans1201/Hoverfield.git
+        <pre tabindex="0" aria-label="Commands to run the page locally"><code id="clone">git clone -b 6-ripple-ring-refined https://github.com/namans1201/Hoverfield.git
 cd Hoverfield
 python3 -m http.server 5500</code></pre>
         <div class="actions">
           <button id="copy" class="btn btn-solid" type="button">Copy commands</button>
-          <a class="btn btn-quiet" href="https://github.com/namans1201/Hoverfield/blob/4-ripple-ring/ripple.js">Read ripple.js</a>
+          <a class="btn btn-quiet" href="https://github.com/namans1201/Hoverfield/blob/6-ripple-ring-refined/ripple.js">Read ripple.js</a>
         </div>
         <p id="copied" class="sr-only" role="status"></p>
       </div>
