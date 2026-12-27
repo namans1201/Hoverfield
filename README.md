@@ -1,37 +1,53 @@
-# antigravity - branch `hover-based-polychromatic-particles`
+# Hoverfield 2: Cursor cloud
 
-An incremental variant of the default branch that widens the pointer
-interaction radius, so particles respond to the cursor from further away.
+The page stays empty until you move. Then a wide cloud of coloured dashes opens
+around the cursor and flows outward.
 
-For the full map of all five branches, see the README on the default branch,
-`unoptimized-hover-based-polychromatic-particles`.
+![A wide oval cloud of coloured dashes around the cursor on an otherwise blank page](docs/screenshot.png)
 
-## What this branch changes
+## What changed from version 1
 
-- 1 commit ahead, 1 commit behind the default branch
-- 2 files changed, 27 insertions, 22 deletions
-- Commit: "Extended Hovering"
+- No background particles: dashes appear only near the cursor
+- The effect reaches much further, so it reads as a cloud and not a thin ring
 
-A small, focused change. The file layout is the same 11-file vanilla structure as
-the default branch, and particles remain multi-coloured (polychromatic). Only the
-hover detection distance and its falloff differ.
-
-## Position in the repository
-
-This branch is the base that `ripple-optimized-monochromatic-particles` was
-built from. That branch takes this extended-hover behaviour and then switches to
-a single-colour ripple.
-
-**This is not the latest branch.** The most recent work is on
-`claude-optimized-version` (2026-05-24). This branch's tip is from 2026-02-24.
-
-Because it is 1 commit behind the default branch, it is missing a change that
-exists there, so it is not a strict superset.
-
-## Run
+## Run it
 
 ```bash
+git clone -b 2-cursor-cloud https://github.com/namans1201/Hoverfield.git
+cd Hoverfield
 python3 -m http.server 5500
 ```
 
-Then open http://localhost:5500
+Open http://localhost:5500. You need an internet connection the first time,
+because Three.js and the fonts load from a CDN.
+
+Type a word and press Enter to see it float full-screen above the particles. The
+button in the top corner switches between light and dark.
+
+![The word screen in dark mode, showing "hoverfield" above a bright cloud of dashes](docs/word-screen.png)
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html`, `style.css` | The page |
+| `app.js` | The particle effect. The `RING_` values set its reach and strength |
+| `sim.html`, `sim.js` | A separate experiment with about 65,000 particles |
+| `main.js`, `chunk.js`, `antigravity*`, `home.html` | Saved from the original site for study. The demo doesn't use them, and they belong to Google |
+
+## All five versions
+
+Each version lives on its own branch, numbered in the order it was developed.
+
+| Version | What it does | Built with |
+| --- | --- | --- |
+| [1-particle-field](https://github.com/namans1201/Hoverfield/tree/1-particle-field) | The first version: dashes drift across the whole screen | Plain JavaScript, Three.js |
+| **2-cursor-cloud** (this one) | A blank page until you move, then a cloud follows the cursor | Plain JavaScript, Three.js |
+| [3-confetti-react](https://github.com/namans1201/Hoverfield/tree/3-confetti-react) | Colourful confetti that scatters and springs back | React, TypeScript, Canvas |
+| [4-ripple-ring](https://github.com/namans1201/Hoverfield/tree/4-ripple-ring) | A single-colour ring that ripples around the cursor | Plain JavaScript, Canvas |
+| [5-particle-field-optimized](https://github.com/namans1201/Hoverfield/tree/5-particle-field-optimized) | Version 1 again, with cleaner code and no unused files | Plain JavaScript, Three.js |
+
+## Credit
+
+An unofficial experiment inspired by the cursor effect on Google's Antigravity
+launch site. Not affiliated with or endorsed by Google.
