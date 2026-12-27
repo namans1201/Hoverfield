@@ -41,7 +41,7 @@ The page is a mock-up, so its links and download buttons don't go anywhere.
 Built with React, TypeScript, Vite and Tailwind CSS, starting from a Lovable
 template.
 
-## All five versions
+## All seven versions
 
 Each version lives on its own branch, numbered in the order it was developed.
 
@@ -50,8 +50,10 @@ Each version lives on its own branch, numbered in the order it was developed.
 | [1-particle-field](https://github.com/namans1201/Hoverfield/tree/1-particle-field) | The first version: dashes drift across the whole screen | Plain JavaScript, Three.js |
 | [2-cursor-cloud](https://github.com/namans1201/Hoverfield/tree/2-cursor-cloud) | A blank page until you move, then a cloud follows the cursor | Plain JavaScript, Three.js |
 | **3-confetti-react** (this one) | Colourful confetti that scatters and springs back | React, TypeScript, Canvas |
-| [4-ripple-ring](https://github.com/namans1201/Hoverfield/tree/4-ripple-ring) | A single-colour ring that ripples around the cursor | Plain JavaScript, Canvas |
+| [4-ripple-ring](https://github.com/namans1201/Hoverfield/tree/4-ripple-ring) | The original single-colour ripple, for Chrome and Edge | Plain JavaScript, CSS Paint |
 | [5-particle-field-optimized](https://github.com/namans1201/Hoverfield/tree/5-particle-field-optimized) | Version 1 again, with cleaner code and no unused files | Plain JavaScript, Three.js |
+| [6-ripple-ring-refined](https://github.com/namans1201/Hoverfield/tree/6-ripple-ring-refined) | The ripple ring rebuilt from scratch, on a finished page | Plain JavaScript, Canvas |
+| [7-ripple-ring-color](https://github.com/namans1201/Hoverfield/tree/7-ripple-ring-color) | The refined ripple ring in full colour | Plain JavaScript, WebGL |
 
 ## Credit
 
