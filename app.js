@@ -7,13 +7,15 @@ const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 /* Fields ------------------------------------------------------------------ */
 
-const inkOf = (el) => getComputedStyle(el).getPropertyValue('--ink').trim();
+// The panels are dark in both themes, so ask each canvas which scheme it sits in.
+const paletteFor = (el) => RippleField.palettes[
+  getComputedStyle(el).colorScheme === 'dark' ? 'dark' : 'light'];
 
 const fields = [
-  [$('hero-field'), { restY: 0.52 }],
-  [$('stage-field'), { spacing: 24, radius: 0.27, minRadius: 84, restSpread: 1.1, speck: 2, speckAlpha: 0.5, stroke: 4.2, ring: 0, dash: 0, ripple: 0 }],
-  [$('run-field'), { radius: 0.36, restSpread: 1.5 }],
-].map(([canvas, options]) => new RippleField(canvas, { ...options, ink: inkOf(canvas) }));
+  [$('hero-field'), { restY: 0.52, avoid: document.querySelectorAll('.lockup, h1') }],
+  [$('stage-field'), { spacing: 24, radius: 0.27, minRadius: 84, restSpread: 1.1, speck: 2, speckAlpha: 0.5, stroke: 4.6, ring: 0, dash: 0, ripple: 0, color: 0 }],
+  [$('run-field'), { radius: 0.36, restSpread: 1.5, avoid: document.querySelectorAll('#run-title') }],
+].map(([canvas, options]) => new RippleField(canvas, { ...options, palette: paletteFor(canvas) }));
 
 const stage = fields[1];
 
@@ -25,7 +27,7 @@ const isDark = () => (root.dataset.theme ?? (systemDark.matches ? 'dark' : 'ligh
 
 function paintTheme() {
   themeButton.setAttribute('aria-pressed', String(isDark()));
-  for (const field of fields) field.setInk(inkOf(field.canvas));
+  for (const field of fields) field.setPalette(paletteFor(field.canvas));
 }
 
 themeButton.addEventListener('click', () => {
@@ -35,7 +37,7 @@ themeButton.addEventListener('click', () => {
 });
 systemDark.addEventListener('change', paintTheme);
 paintTheme();
-// Safari can run this file before style.css has arrived, so read the ink again.
+// Safari can run this file before style.css has arrived, so check again.
 window.addEventListener('load', paintTheme);
 
 /* Menu (small screens) ---------------------------------------------------- */
@@ -85,8 +87,8 @@ function showStep(step) {
   step.classList.add('current');
   current = step;
   code.textContent = step.dataset.code;
-  const { ring, dash, ripple } = step.dataset;
-  stage.set({ ring: +ring, dash: +dash, ripple: +ripple });
+  const { ring, dash, ripple, color } = step.dataset;
+  stage.set({ ring: +ring, dash: +dash, ripple: +ripple, color: +color });
 }
 
 /* Scroll ------------------------------------------------------------------ */

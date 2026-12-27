@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Antigravity, an unofficial recreation</title>
-  <meta name="description" content="An unofficial design study of the 2025 Antigravity launch page, with a hand-written particle ring that ripples around the pointer. Not affiliated with Google.">
+  <meta name="description" content="An unofficial design study of the 2025 Antigravity launch page, with a hand-written ring of particles that ripples around the pointer in slowly shifting colour. Not affiliated with Google.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script>
@@ -24,7 +24,16 @@
 
   <svg width="0" height="0" hidden>
     <symbol id="mark" viewBox="0 0 32 32">
-      <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3" d="M16 3.5v6M24.8 7.2l-3 3M28.5 16h-3.5M24.8 24.8l-1.6-1.6M16 28.5v-1.5M7.2 24.8l1.6-1.6M3.5 16h3.5M7.2 7.2l3 3"/>
+      <g fill="none" stroke-linecap="round" stroke-width="3">
+        <path stroke="var(--tone-1)" d="M16 3.5v6"/>
+        <path stroke="var(--tone-2)" d="M24.8 7.2l-3 3"/>
+        <path stroke="var(--tone-3)" d="M28.5 16h-3.5"/>
+        <path stroke="var(--tone-4)" d="M24.8 24.8l-1.6-1.6"/>
+        <path stroke="var(--tone-5)" d="M16 28.5v-1.5"/>
+        <path stroke="var(--tone-4)" d="M7.2 24.8l1.6-1.6"/>
+        <path stroke="var(--tone-3)" d="M3.5 16h3.5"/>
+        <path stroke="var(--tone-2)" d="M7.2 7.2l3 3"/>
+      </g>
     </symbol>
   </svg>
 
@@ -43,7 +52,7 @@
       <button id="theme" class="icon-btn" type="button" aria-label="Dark theme" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
       </button>
-      <a class="btn btn-solid btn-small" href="https://github.com/namans1201/Hoverfield/tree/4-ripple-ring">View source</a>
+      <a class="btn btn-solid btn-small" href="https://github.com/namans1201/Hoverfield/tree/7-ripple-ring-color">View source</a>
       <button id="menu" class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
       </button>
@@ -59,7 +68,7 @@
         <span class="soft">and it moves with you</span>
       </h1>
       <div class="actions">
-        <a class="btn btn-solid" href="https://github.com/namans1201/Hoverfield/tree/4-ripple-ring">View source</a>
+        <a class="btn btn-solid" href="https://github.com/namans1201/Hoverfield/tree/7-ripple-ring-color">View source</a>
         <a class="btn btn-quiet" href="#effect">See how it works</a>
       </div>
       <p class="notice">Unofficial design study, not affiliated with Google</p>
@@ -78,21 +87,25 @@
         </div>
       </div>
       <ol class="steps">
-        <li data-code="x = (column + jitter) * spacing" data-ring="0" data-dash="0" data-ripple="0">
+        <li data-code="x = (column + jitter) * spacing" data-ring="0" data-dash="0" data-ripple="0" data-color="0">
           <h3>Scatter</h3>
           <p>Specks start on a staggered grid, then each is knocked off its spot. The result is even without looking arranged, and every speck floats a few pixels around its own home.</p>
         </li>
-        <li data-code="near = exp(-(offset / width) ** 2)" data-ring="1" data-dash="0" data-ripple="0">
+        <li data-code="near = exp(-(offset / width) ** 2)" data-ring="1" data-dash="0" data-ripple="0" data-color="0">
           <h3>Gather</h3>
           <p>A ring follows the pointer on a damped spring, so it arrives a moment late and never overshoots. The closer a speck is to the ring, the larger and stronger it gets.</p>
         </li>
-        <li data-code="dash = direction * near * size" data-ring="1" data-dash="1" data-ripple="0">
+        <li data-code="half = near * size * agree" data-ring="1" data-dash="1" data-ripple="0" data-color="0">
           <h3>Turn</h3>
-          <p>Specks inside the ring stretch into dashes that point away from the centre. Each one leans a few degrees off true, which keeps the ring from looking stamped.</p>
+          <p>Specks inside the ring stretch into dashes that point away from the centre, each leaning a few degrees off true. Where a wave pulls another way they shorten, turn and grow back.</p>
         </li>
-        <li data-code="swell = sin(distance * wave - time * speed)" data-ring="1" data-dash="1" data-ripple="1">
+        <li data-code="next = now + (now - was) * keep + pull" data-ring="1" data-dash="1" data-ripple="1" data-color="0">
           <h3>Ripple</h3>
-          <p>A slow wave runs outwards through the ring, moving and resizing the dashes as it passes. Click or tap anywhere on the field to send a stronger one.</p>
+          <p>Under the specks is a sheet of simulated water. Moving the pointer drags a wake through it, and a click or tap drops a stone in. Do it twice and watch the rings cross.</p>
+        </li>
+        <li data-code="hue = angle + distance - time * flow" data-ring="1" data-dash="1" data-ripple="1" data-color="1">
+          <h3>Colour</h3>
+          <p>One loop of colour, amber to plum and back, is wrapped around the ring. It turns slowly, drifts outwards and bends on every wave. Specks earn it by getting close.</p>
         </li>
       </ol>
     </section>
@@ -100,15 +113,17 @@
     <section class="versions" id="versions" aria-labelledby="versions-title">
       <div class="wrap">
         <div class="versions-head">
-          <h2 id="versions-title">One idea <span class="soft">built five ways</span></h2>
+          <h2 id="versions-title">One idea <span class="soft">built seven ways</span></h2>
           <p>Each version is a branch of the same repository, numbered in the order it was made.</p>
         </div>
         <ol class="version-list">
           <li><a href="https://github.com/namans1201/Hoverfield/tree/1-particle-field"><span class="num">1</span><span class="name">Particle field</span><span class="what">Coloured dashes drift across the whole screen.</span><span class="tech">Three.js</span></a></li>
           <li><a href="https://github.com/namans1201/Hoverfield/tree/2-cursor-cloud"><span class="num">2</span><span class="name">Cursor cloud</span><span class="what">An empty page until you move, then a cloud follows.</span><span class="tech">Three.js</span></a></li>
           <li><a href="https://github.com/namans1201/Hoverfield/tree/3-confetti-react"><span class="num">3</span><span class="name">Confetti</span><span class="what">Bright pieces scatter from the cursor and spring back.</span><span class="tech">React, Canvas</span></a></li>
-          <li><a href="https://github.com/namans1201/Hoverfield/tree/4-ripple-ring" aria-current="true"><span class="num">4</span><span class="name">Ripple ring</span><span class="what">One colour, one ring. You are looking at it.</span><span class="tech">Canvas</span></a></li>
+          <li><a href="https://github.com/namans1201/Hoverfield/tree/4-ripple-ring"><span class="num">4</span><span class="name">Ripple ring, original</span><span class="what">The first single-colour ring. Chrome and Edge only.</span><span class="tech">CSS Paint</span></a></li>
           <li><a href="https://github.com/namans1201/Hoverfield/tree/5-particle-field-optimized"><span class="num">5</span><span class="name">Particle field, optimized</span><span class="what">The first version again, with the code tidied up.</span><span class="tech">Three.js</span></a></li>
+          <li><a href="https://github.com/namans1201/Hoverfield/tree/6-ripple-ring-refined"><span class="num">6</span><span class="name">Ripple ring, refined</span><span class="what">The ring rebuilt from scratch, in one colour.</span><span class="tech">Canvas</span></a></li>
+          <li><a href="https://github.com/namans1201/Hoverfield/tree/7-ripple-ring-color" aria-current="true"><span class="num">7</span><span class="name">Ripple ring in colour</span><span class="what">The same ring on moving water. You are looking at it.</span><span class="tech">WebGL</span></a></li>
         </ol>
       </div>
     </section>
@@ -117,12 +132,12 @@
       <div class="panel run-panel">
         <canvas id="run-field" aria-hidden="true"></canvas>
         <h2 id="run-title">Take it apart <span class="soft">no build, no packages</span></h2>
-        <pre tabindex="0" aria-label="Commands to run the page locally"><code id="clone">git clone -b 4-ripple-ring https://github.com/namans1201/Hoverfield.git
+        <pre tabindex="0" aria-label="Commands to run the page locally"><code id="clone">git clone -b 7-ripple-ring-color https://github.com/namans1201/Hoverfield.git
 cd Hoverfield
 python3 -m http.server 5500</code></pre>
         <div class="actions">
           <button id="copy" class="btn btn-solid" type="button">Copy commands</button>
-          <a class="btn btn-quiet" href="https://github.com/namans1201/Hoverfield/blob/4-ripple-ring/ripple.js">Read ripple.js</a>
+          <a class="btn btn-quiet" href="https://github.com/namans1201/Hoverfield/blob/7-ripple-ring-color/ripple.js">Read ripple.js</a>
         </div>
         <p id="copied" class="sr-only" role="status"></p>
       </div>
