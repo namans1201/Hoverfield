@@ -14,13 +14,14 @@
   --solid: #14151a;
   --solid-text: #fff;
   --solid-hover: #33353e;
-  --ink: oklch(49% .18 330);
+  --ink: oklch(52% .2 260);
   /* Five stops of the particle palette in ripple.js, for the mark and the list. */
-  --tone-1: oklch(76% .165 72);
-  --tone-2: oklch(67% .2 42);
-  --tone-3: oklch(62% .22 14);
-  --tone-4: oklch(57% .215 352);
-  --tone-5: oklch(49% .18 330);
+  --tone-1: oklch(62% .2 258);
+  --tone-2: oklch(66% .19 146);
+  --tone-3: oklch(80% .17 84);
+  --tone-4: oklch(70% .195 48);
+  --tone-5: oklch(61% .225 25);
+  --tone-6: oklch(57% .21 302);
 
   --bar: 52px;
   --gutter: clamp(20px, 5vw, 72px);
@@ -45,12 +46,13 @@
     --solid: #f5f6f8;
     --solid-text: #111216;
     --solid-hover: #d3d6de;
-    --ink: oklch(76% .17 48);
-    --tone-1: oklch(85% .15 82);
-    --tone-2: oklch(76% .17 48);
-    --tone-3: oklch(70% .19 18);
-    --tone-4: oklch(68% .2 352);
-    --tone-5: oklch(66% .18 330);
+    --ink: oklch(74% .14 254);
+    --tone-1: oklch(70% .165 254);
+    --tone-2: oklch(77% .19 148);
+    --tone-3: oklch(86% .165 90);
+    --tone-4: oklch(77% .17 55);
+    --tone-5: oklch(68% .2 24);
+    --tone-6: oklch(70% .17 304);
   }
 }
 
@@ -70,12 +72,13 @@
   --solid: #f5f6f8;
   --solid-text: #111216;
   --solid-hover: #d3d6de;
-  --ink: oklch(76% .17 48);
-  --tone-1: oklch(85% .15 82);
-  --tone-2: oklch(76% .17 48);
-  --tone-3: oklch(70% .19 18);
-  --tone-4: oklch(68% .2 352);
-  --tone-5: oklch(66% .18 330);
+  --ink: oklch(74% .14 254);
+  --tone-1: oklch(70% .165 254);
+  --tone-2: oklch(77% .19 148);
+  --tone-3: oklch(86% .165 90);
+  --tone-4: oklch(77% .17 55);
+  --tone-5: oklch(68% .2 24);
+  --tone-6: oklch(70% .17 304);
 }
 
 /* Base -------------------------------------------------------------------- */
@@ -310,7 +313,7 @@ h2 .soft { display: block; }
 .tech { text-align: right; }
 .version-list a:hover .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .version-list [aria-current] {
-  border-image: linear-gradient(to right in oklch, var(--tone-1), var(--tone-2), var(--tone-3), var(--tone-4), var(--tone-5)) 1;
+  border-image: linear-gradient(to right, var(--tone-1), var(--tone-2), var(--tone-3), var(--tone-4), var(--tone-5), var(--tone-6)) 1;
 }
 .version-list [aria-current] .num { color: var(--ink); font-weight: 500; }
 

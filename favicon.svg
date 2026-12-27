@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <g fill="none" stroke-linecap="round" stroke-width="3">
-    <path stroke="#e79a1c" d="M16 3.5v6"/>
-    <path stroke="#f0642a" d="M24.8 7.2l-3 3"/>
-    <path stroke="#e53a5a" d="M28.5 16h-3.5"/>
-    <path stroke="#cf2f86" d="M24.8 24.8l-1.6-1.6"/>
-    <path stroke="#9a3a9c" d="M16 28.5v-1.5"/>
-    <path stroke="#cf2f86" d="M7.2 24.8l1.6-1.6"/>
-    <path stroke="#e53a5a" d="M3.5 16h3.5"/>
-    <path stroke="#f0642a" d="M7.2 7.2l3 3"/>
+    <path stroke="#2f86f6" d="M16 3.5v6"/>
+    <path stroke="#23a94f" d="M24.8 7.2l-3 3"/>
+    <path stroke="#f2b10c" d="M28.5 16h-3.5"/>
+    <path stroke="#f77a1b" d="M24.8 24.8l-1.6-1.6"/>
+    <path stroke="#ea4335" d="M16 28.5v-1.5"/>
+    <path stroke="#ea4335" d="M7.2 24.8l1.6-1.6"/>
+    <path stroke="#8f5cf0" d="M3.5 16h3.5"/>
+    <path stroke="#8f5cf0" d="M7.2 7.2l3 3"/>
   </g>
 </svg>

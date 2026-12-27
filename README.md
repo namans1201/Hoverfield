@@ -3,7 +3,7 @@
 A ring of coloured particles that follows your cursor and ripples like water, on a
 page that recalls the original 2025 Antigravity launch site.
 
-![A ring of amber, coral, pink and plum dashes around the cursor, with a second ripple spreading from a click](docs/screenshot.png)
+![A ring of blue, green, yellow, orange, red and purple dashes around the cursor, with a second ripple spreading from a click](docs/screenshot.png)
 
 This is [version 6](https://github.com/namans1201/Hoverfield/tree/6-ripple-ring-refined) with colour and a new ripple. Move
 the mouse and the ring follows, leaving a wake behind it. Click or tap to send out

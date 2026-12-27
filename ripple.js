@@ -21,19 +21,19 @@
   const STRIDE = 8;            // numbers per dash: x, y, half x, half y, width, alpha, hue, vivid
 
   /*
-   * Colours are [lightness, chroma, hue] in OKLCH. `stops` are joined into a loop:
-   * out along the list and back again, so there is no seam. These run from amber
-   * through persimmon, coral and rose to plum. `quiet` is the near-neutral tone
-   * particles keep while nothing is happening to them.
+   * Colours are [lightness, chroma, hue] in OKLCH. `stops` go once around a wheel
+   * and the last one blends back into the first, so there is no seam. `quiet` is the
+   * near-neutral tone particles keep while nothing is happening to them.
    */
   const PALETTES = {
     light: {
       quiet: [0.52, 0.022, 250],
-      stops: [[0.76, 0.165, 72], [0.67, 0.200, 42], [0.62, 0.220, 14], [0.57, 0.215, 352], [0.49, 0.180, 330]],
+      //      blue              green             yellow           orange           red              purple
+      stops: [[0.62, 0.200, 258], [0.66, 0.190, 146], [0.80, 0.170, 84], [0.70, 0.195, 48], [0.61, 0.225, 25], [0.57, 0.210, 302]],
     },
     dark: {
       quiet: [0.74, 0.018, 250],
-      stops: [[0.85, 0.150, 82], [0.76, 0.170, 48], [0.70, 0.190, 18], [0.68, 0.200, 352], [0.66, 0.180, 330]],
+      stops: [[0.70, 0.165, 254], [0.77, 0.190, 148], [0.86, 0.165, 90], [0.77, 0.170, 55], [0.68, 0.200, 24], [0.70, 0.170, 304]],
     },
   };
 
@@ -166,16 +166,15 @@
 
   /** Every colour a dash can take: hue across, quiet to vivid down. RGBA bytes. */
   function paintTable({ stops, quiet }) {
-    const loop = [...stops, ...stops.slice(1, -1).reverse()];
     const table = new Uint8Array(HUES * VIVID * 4);
     const [qL, qC, qh] = quiet;
     const qa = qC * Math.cos(qh * TAU / 360);
     const qb = qC * Math.sin(qh * TAU / 360);
     for (let i = 0; i < HUES; i++) {
-      const at = i / HUES * loop.length;
-      const from = loop[Math.floor(at)];
-      const to = loop[(Math.floor(at) + 1) % loop.length];
-      const t = at % 1;
+      const at = i / HUES * stops.length;
+      const from = stops[Math.floor(at)];
+      const to = stops[(Math.floor(at) + 1) % stops.length];
+      const t = smooth(at % 1);           // lingers on each colour, so all of them read
       const L = mix(from[0], to[0], t);
       const C = mix(from[1], to[1], t);
       // Hue is an angle: always take the short way round.
